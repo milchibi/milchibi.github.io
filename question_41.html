@@ -102,8 +102,8 @@ function getStatusObject(source) {
 function getStatusKey(source) {
 
     return source === "42"
-        ? STORAGE_KEY_42
-        : STORAGE_KEY_41;
+        ? STATUS_KEY_42
+        : STATUS_KEY_41;
 }
 
 // ========================================
@@ -307,7 +307,7 @@ const questionItems = session.sets[setIndex].map(item => {
 });
 
 // 選択肢の数
-const selectionNum = questionIds.length;
+const selectionNum = questionItems.length;
 
 const sexagenaryIndex = Math.floor(setIndex / 24);
 const seasonIndex = setIndex % 24;
@@ -503,8 +503,8 @@ async function initialize() {
         data42 = loaded42;
 
         // 理解度読み込み
-        status41 = loadStatus(STORAGE_KEY_41, data41);
-        status42 = loadStatus(STORAGE_KEY_42, data42);
+        status41 = loadStatus(STATUS_KEY_41, data41);
+        status42 = loadStatus(STATUS_KEY_42, data42);
 
         // 問題IDからCSVデータを取得するMapを生成
         data41.forEach(row => {
@@ -573,7 +573,7 @@ async function initialize() {
         // 選択肢生成
         // ========================================
 
-        createSelection(dataMap);
+        createSelection();
 
 
         // ========================================
@@ -664,7 +664,7 @@ async function initialize() {
                 status[id] =
                     (Number(status[id]) + 1) % 4;
 
-                saveStatus(status);
+                saveStatus(key, status);
 
                 draw();
 
