@@ -493,6 +493,10 @@
             const seed = Number(
                 document.getElementById("seed").value
             );
+            let seed2 = 0;
+            if (seed !== 0) {
+                seed2 = seed + 10000;
+            }
 
             // シード値チェック
             if (
@@ -572,14 +576,14 @@
                     status42,
                     selectedA,
                     selectedB,
-                    seed
+                    seed2
                 );
    
                 const sets = createSets(rows41, rows42, num);
             
                 const session = {
                     seed: seed,
-                    seed42: seed + 10000,
+                    seed42: seed2,
                     num: num,
             
                     comp: Array.from(
