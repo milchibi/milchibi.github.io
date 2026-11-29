@@ -576,7 +576,19 @@ if (seed === 0) {
                 loadCSV("data_41_2.csv")
             ])
             .then(([data41, data42]) => {
-            
+
+
+    console.log(
+        "data_41_1.csv先頭30件:",
+        data41.slice(0, 30).map(row => row[2])
+    );
+
+    console.log(
+        "data_41_2.csv先頭30件:",
+        data42.slice(0, 30).map(row => row[2])
+    );
+
+                
                 status41 = getStatus(STORAGE_KEY_41, data41);
                 status42 = getStatus(STORAGE_KEY_42, data42);
             
