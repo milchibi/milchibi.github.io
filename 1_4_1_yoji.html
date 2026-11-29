@@ -446,6 +446,16 @@
 if (seed === 0) {
     console.log("シード0・抽出後:", matchedRows);
 }
+if (seed === 0) {
+    console.log(
+        "CSV総数:",
+        data.length,
+        "抽出数:",
+        matchedRows.length,
+        "先頭20件:",
+        matchedRows.slice(0, 20)
+    );
+}
 
             
             return matchedRows;
@@ -588,7 +598,12 @@ if (seed === 0) {
                     selectedB,
                     seed + 10000
                 );
-            
+
+
+console.log("41の抽出結果:", rows41.slice(0, 20));
+console.log("42の抽出結果:", rows42.slice(0, 20));
+                
+                
                 const sets = createSets(rows41, rows42, num);
             
                 const session = {
