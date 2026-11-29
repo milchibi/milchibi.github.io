@@ -14,9 +14,10 @@
 
     <h3>■ランダム用シード値</h3>
     <input type="number" id="seed" name="seed"
-        min="0" max="9999" step="1" value="0"
+        min="0" max="9999" step="1" value="1"
         placeholder="0～9999"><br>
     <span class="note">※0:オリジナル順、1～9999:固定ランダム</span>
+    <span class="note">※出題性質上オリジナル順では答えがわかるためシード初期値を1とする</span>
 
     <h3>■出題数選択</h3>
     <select id="mySelect">
@@ -394,15 +395,6 @@
         }
 
         function getMatchedRows(data, status, selectedA, selectedB, seed) {
-
-
-    if (seed === 0) {
-        console.log(
-            "シード0・CSV読み込み順:",
-            data.map(row => row[2])
-        );
-    }
-
             
             const allData = data.map((row, index) => ({
                 row: row,
@@ -430,19 +422,6 @@
         
                 const category = String(row[0] ?? "").trim();
                 const categoryFlag = categoryFlags[category];
-
-
-if (seed === 0 && id === "1") {
-    console.log(
-        "ID=1",
-        "理解度:", comp,
-        "selectedA:", selectedA,
-        "selectedB:", selectedB,
-        "category:", category,
-        "categoryFlag:", categoryFlag
-    );
-}
-
                 
                 if (
                     !categoryFlag ||
@@ -450,56 +429,16 @@ if (seed === 0 && id === "1") {
                 ) {
                     return;
                 }
-
-
-
-if (
-    seed === 0 &&
-    ["322", "323", "332", "333", "334"].includes(id)
-) {
-    console.log(
-        "抽出対象:",
-        "CSV行番号:", item.index + 1,
-        "ID:", id,
-        "理解度:", comp,
-        "分類:", category
-    );
-}
-
-
                 
                 matchedRows.push(id);
         
             });
-
-
-if (seed === 0) {
-    console.log("シード0・抽出後:", matchedRows);
-}
-if (seed === 0) {
-    console.log(
-        "CSV総数:",
-        data.length,
-        "抽出数:",
-        matchedRows.length,
-        "先頭20件:",
-        matchedRows.slice(0, 20)
-    );
-}
-
-            
+       
             return matchedRows;
         }
 
         function createSets(rows41, rows42, num) {
-
-
-    console.log(
-        "createSets受取 rows42:",
-        rows42.slice(0, 30)
-    );
-
-            
+      
             const half = num / 2;
         
             const sets = [];
@@ -614,18 +553,6 @@ if (seed === 0) {
             ])
             .then(([data41, data42]) => {
 
-
-    console.log(
-        "data_41_1.csv先頭30件:",
-        data41.slice(0, 30).map(row => row[2])
-    );
-
-    console.log(
-        "data_41_2.csv先頭30件:",
-        data42.slice(0, 30).map(row => row[2])
-    );
-
-                
                 status41 = getStatus(STORAGE_KEY_41, data41);
                 status42 = getStatus(STORAGE_KEY_42, data42);
             
@@ -647,17 +574,7 @@ if (seed === 0) {
                     selectedB,
                     seed
                 );
-
-
-console.log("41の抽出結果:", rows41.slice(0, 20));
-console.log("42の抽出結果:", rows42.slice(0, 20));
-console.log("rows42 全体先頭30件:", rows42.slice(0, 30));
-
-console.log(
-    "rows42 の先頭30件の型:",
-    rows42.slice(0, 30).map(id => typeof id)
-);
-                
+   
                 const sets = createSets(rows41, rows42, num);
             
                 const session = {
