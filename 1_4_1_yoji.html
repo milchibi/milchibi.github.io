@@ -450,7 +450,24 @@ if (seed === 0 && id === "1") {
                 ) {
                     return;
                 }
-        
+
+
+
+if (
+    seed === 0 &&
+    ["322", "323", "332", "333", "334"].includes(id)
+) {
+    console.log(
+        "抽出対象:",
+        "CSV行番号:", item.index + 1,
+        "ID:", id,
+        "理解度:", comp,
+        "分類:", category
+    );
+}
+
+
+                
                 matchedRows.push(id);
         
             });
