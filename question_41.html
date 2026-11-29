@@ -179,7 +179,25 @@ function parseCSV(csv) {
     return rows;
 }
 
+// ========================================
+// CSV読み込み
+// ========================================
 
+async function loadCSV(filename) {
+
+    const response = await fetch(filename);
+
+    if (!response.ok) {
+        throw new Error(
+            "CSV読み込みエラー：" + filename
+        );
+    }
+
+    const csv = await response.text();
+
+    return parseCSV(csv);
+}
+    
 // ========================================
 // セッション取得
 // ========================================
