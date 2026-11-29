@@ -492,7 +492,16 @@ if (seed === 0) {
         }
 
         function createSets(rows41, rows42, num) {
-        
+
+
+    console.log(
+        "createSets受取 rows42:",
+        rows42.slice(0, 30)
+    );
+
+    const half = num / 2;
+
+            
             const half = num / 2;
         
             const sets = [];
@@ -644,7 +653,12 @@ if (seed === 0) {
 
 console.log("41の抽出結果:", rows41.slice(0, 20));
 console.log("42の抽出結果:", rows42.slice(0, 20));
-                
+console.log("rows42 全体先頭30件:", rows42.slice(0, 30));
+
+console.log(
+    "rows42 の先頭30件の型:",
+    rows42.slice(0, 30).map(id => typeof id)
+);
                 
                 const sets = createSets(rows41, rows42, num);
             
