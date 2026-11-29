@@ -394,7 +394,21 @@
         }
 
         function getMatchedRows(data, status, selectedA, selectedB, seed) {
-        
+
+
+    if (seed === 0) {
+        console.log(
+            "シード0・CSV読み込み順:",
+            data.map(row => row[2])
+        );
+    }
+
+    const allData = data.map((row, index) => ({
+        row: row,
+        index: index
+    }));
+
+            
             const allData = data.map((row, index) => ({
                 row: row,
                 index: index
@@ -432,7 +446,13 @@
                 matchedRows.push(id);
         
             });
-        
+
+
+if (seed === 0) {
+    console.log("シード0・抽出後:", matchedRows);
+}
+
+            
             return matchedRows;
         }
 
