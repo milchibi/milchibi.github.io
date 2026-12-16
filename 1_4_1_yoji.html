@@ -72,6 +72,11 @@
         新明解四字熟語表【1級】
     </label><br>
 
+    <label>
+        <input type="checkbox" name="groupB" value="8">
+        広辞苑四字熟語ver.2
+    </label><br>
+
     <br><br>
 
     <button onclick="getSelections()">問題一覧生成</button>
@@ -96,6 +101,7 @@
             S1: 1,
             S2: 2,
             S3: 4,
+            S4: 8,
         };
 
         // localStorageのキー
@@ -115,6 +121,7 @@
             "漢検四字熟語辞典1級": 1,
             "漢検四字熟語辞典1級(之を含む)": 2,
             "新明解四字熟語表【1級】": 4,
+            "広辞苑四字熟語ver.2": 8,
         };
 
         // 出題ページとのデータ共有キー
