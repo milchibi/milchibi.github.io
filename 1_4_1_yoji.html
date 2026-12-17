@@ -58,6 +58,11 @@
     <h3>■出題範囲選択</h3>
 
     <label>
+        <input type="checkbox" id="duplicateExclude">
+        重複除外
+    </label><br>
+    
+    <label>
         <input type="checkbox" name="groupB" value="1" checked>
         漢検四字熟語辞典1級(之を除く)
     </label><br>
@@ -155,6 +160,7 @@
             const saved = {
                 seed: document.getElementById("seed").value,
                 num: document.getElementById("mySelect").value,
+                duplicateExclude: document.getElementById("duplicateExclude").checked,
         
                 comp: Array.from(
                     document.querySelectorAll(
@@ -198,7 +204,11 @@
             if (saved.num !== undefined) {
                 document.getElementById("mySelect").value = saved.num;
             }
-        
+
+            if (saved.duplicateExclude !== undefined) {
+                document.getElementById("duplicateExclude").checked = saved.duplicateExclude;
+            }
+            
             if (Array.isArray(saved.comp)) {
         
                 document.querySelectorAll(
@@ -227,7 +237,7 @@
         
         // 選択変更時に保存
         document.querySelectorAll(
-            "#seed, #mySelect, input[name='groupA'], input[name='groupB']"
+            "#seed, #mySelect, #duplicateExclude, input[name='groupA'], input[name='groupB']"
         ).forEach(el => {
         
             el.addEventListener("change", saveSelections);
@@ -347,7 +357,18 @@
                     if (id === "") {
                         return;
                     }
-            
+
+                    // 重複除外
+                    const duplicateExclude =
+                        document.getElementById("duplicateExclude").checked;
+                    
+                    if (
+                        duplicateExclude &&
+                        String(row[row.length - 1] ?? "").trim() === "D"
+                    ) {
+                        return;
+                    }
+                    
                     const categoryFlag = categoryFlags[category];
             
                     // 出題範囲の判定
@@ -401,7 +422,7 @@
                 .map(line => line.split(","));
         }
 
-        function getMatchedRows(data, status, selectedA, selectedB, seed) {
+        function getMatchedRows(data, status, selectedA, selectedB, seed, duplicateExclude) {
             
             const allData = data.map((row, index) => ({
                 row: row,
@@ -417,7 +438,15 @@
             allData.forEach(item => {
         
                 const row = item.row;
-        
+
+                // 重複除外
+                if (
+                    duplicateExclude &&
+                    String(row[row.length - 1] ?? "").trim() === "D"
+                ) {
+                    return;
+                }
+                
                 const id = String(row[2] ?? "").trim();
         
                 if (id === "") return;
@@ -550,6 +579,10 @@
                 return;
             }
 
+            // 重複除外
+            const duplicateExclude =
+                document.getElementById("duplicateExclude").checked;
+            
             // パラメータ
             const params = {
                 seed: seed,
@@ -575,7 +608,8 @@
                     status41,
                     selectedA,
                     selectedB,
-                    seed
+                    seed,
+                    duplicateExclude
                 );
             
                 const rows42 = getMatchedRows(
@@ -583,7 +617,8 @@
                     status42,
                     selectedA,
                     selectedB,
-                    seed2
+                    seed2,
+                    duplicateExclude
                 );
    
                 const sets = createSets(rows41, rows42, num);
@@ -592,6 +627,7 @@
                     seed: seed,
                     seed42: seed2,
                     num: num,
+                    duplicateExclude: duplicateExclude,
             
                     comp: Array.from(
                         document.querySelectorAll(
