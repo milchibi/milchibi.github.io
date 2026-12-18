@@ -767,7 +767,15 @@
             'input[name="groupB"], #duplicateExclude'
         ).forEach(el => {
 
-            el.addEventListener("change", updateCounts);
+            el.addEventListener("change", () => {
+    
+                if (csvDataForCounts !== null) {
+                    updateCounts(csvDataForCounts);
+                }
+        
+                saveSelections();
+
+            });
 
         });
 
