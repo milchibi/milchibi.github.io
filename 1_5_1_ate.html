@@ -27,11 +27,6 @@
     </select>
 
     <h3>■出題理解度選択</h3>
-
-    <label>
-        <input type="checkbox" id="duplicateExclude">
-        ＜重複除外＞
-    </label><br><br>
     
     <label>
         <input type="checkbox" name="groupA" value="1" checked>
@@ -62,6 +57,11 @@
     <span class="note">※黒:未回答、緑:自信あり、黄:自信なし、赤:不正解（ブラウザごとに理解度を保存）</span>
 
     <h3>■出題範囲選択</h3>
+
+    <label>
+        <input type="checkbox" id="duplicateExclude">
+        ＜重複除外＞
+    </label><br><br>
 
     <label>
         <input type="checkbox" name="groupB" value="1" checked>
@@ -767,11 +767,7 @@
             'input[name="groupB"], #duplicateExclude'
         ).forEach(el => {
 
-            el.addEventListener("change", () => {
-
-                el.addEventListener("change", updateCounts);
-
-            });
+            el.addEventListener("change", updateCounts);
 
         });
 
