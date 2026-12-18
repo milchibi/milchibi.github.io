@@ -516,6 +516,14 @@
 
                         const originalIndex = item.index;
 
+                        // 重複除外
+                        if (
+                            duplicateExclude &&
+                            String(item.row[item.row.length - 1] ?? "").trim() === "D"
+                        ) {
+                            return;
+                        }
+
                         // CSVの3列目から問題IDを取得
                         const id = String(row[2] ?? "").trim();
 
