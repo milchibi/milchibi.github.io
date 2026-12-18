@@ -27,6 +27,11 @@
     </select>
 
     <h3>■出題理解度選択</h3>
+
+    <label>
+        <input type="checkbox" id="duplicateExclude">
+        重複除外
+    </label><br>
     
     <label>
         <input type="checkbox" name="groupA" value="1" checked>
@@ -160,6 +165,7 @@
             const saved = {
                 seed: document.getElementById("seed").value,
                 num: document.getElementById("mySelect").value,
+                duplicateExclude: document.getElementById("duplicateExclude").checked,
         
                 comp: Array.from(
                     document.querySelectorAll(
@@ -203,7 +209,11 @@
             if (saved.num !== undefined) {
                 document.getElementById("mySelect").value = saved.num;
             }
-        
+
+            if (saved.duplicateExclude !== undefined) {
+                document.getElementById("duplicateExclude").checked = saved.duplicateExclude;
+            }
+
             if (Array.isArray(saved.comp)) {
         
                 document.querySelectorAll(
@@ -232,7 +242,7 @@
         
         // 選択変更時に保存
         document.querySelectorAll(
-            "#seed, #mySelect, input[name='groupA'], input[name='groupB']"
+            "#seed, #mySelect, #duplicateExclude, input[name='groupA'], input[name='groupB']"
         ).forEach(el => {
         
             el.addEventListener("change", saveSelections);
@@ -343,6 +353,17 @@
                 if (id === "") {
                     return;
                 }
+
+                // 重複除外
+                const duplicateExclude =
+                    document.getElementById("duplicateExclude").checked;
+                
+                if (
+                    duplicateExclude &&
+                    String(row[row.length - 1] ?? "").trim() === "D"
+                ) {
+                    return;
+                }
         
                 const categoryFlag = categoryFlags[category];
         
@@ -432,6 +453,10 @@
                 return;
             }
 
+            // 重複除外
+            const duplicateExclude =
+                document.getElementById("duplicateExclude").checked;
+            
             // パラメータ
             const params = {
                 seed: seed,
@@ -552,6 +577,7 @@
                     const session = {
                         seed: seed,
                         num: num,
+                        duplicateExclude: duplicateExclude,
                         comp: Array.from(
                             document.querySelectorAll(
                                 'input[name="groupA"]:checked'
