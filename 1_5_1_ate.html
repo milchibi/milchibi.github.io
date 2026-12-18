@@ -30,8 +30,8 @@
 
     <label>
         <input type="checkbox" id="duplicateExclude">
-        重複除外
-    </label><br>
+        ＜重複除外＞
+    </label><br><br>
     
     <label>
         <input type="checkbox" name="groupA" value="1" checked>
@@ -762,16 +762,14 @@
             });
 
 
-        // 出題範囲のチェック変更時に集計
+        // 出題範囲・重複除外のチェック変更時に集計
         document.querySelectorAll(
-            'input[name="groupB"]'
+            'input[name="groupB"], #duplicateExclude'
         ).forEach(el => {
 
             el.addEventListener("change", () => {
 
-                if (csvDataForCounts !== null) {
-                    updateCounts(csvDataForCounts);
-                }
+                el.addEventListener("change", updateCounts);
 
             });
 
