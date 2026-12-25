@@ -340,18 +340,22 @@
 
           // リンクからgradeを取得
           const url = new URL(this.href);
-          const grade = url.searchParams.get('grade');
-
-          // 入力されたシード値を取得
-          const seed = document.getElementById('num').value;
-          if (seed === "" || seed < 0 || seed > 9999) {
-            alert("シード値には、0～9999の数値を入力してください。");
-            return;
+          if (url == "top_test.html") {
+            location.href = url;
           }
-          // gradeとseedを付けて移動
-          location.href = `top.html?grade=${grade}&seed=${seed}`;
-        });
+          else {
+            const grade = url.searchParams.get('grade');
 
+            // 入力されたシード値を取得
+            const seed = document.getElementById('num').value;
+            if (seed === "" || seed < 0 || seed > 9999) {
+              alert("シード値には、0～9999の数値を入力してください。");
+              return;
+            }
+            // gradeとseedを付けて移動
+            location.href = `top.html?grade=${grade}&seed=${seed}`;
+          }
+        }
       });
     </script>
   </body>
